@@ -1,0 +1,251 @@
+---
+title: React Popover Components
+description: A React popover component that displays a floating panel anchored to an element. Opens on click to show additional content with accessible focus handling.
+---
+
+import { ComponentPreview } from "@/components/component-preview";
+import PopoverActionsPreview from "@/components/preview/popover/popover-actions-preview";
+import PopoverControlledPreview from "@/components/preview/popover/popover-controlled-preview";
+import PopoverDefaultPreview from "@/components/preview/popover/popover-default-preview";
+import PopoverLinkPreview from "@/components/preview/popover/popover-link-preview";
+import PopoverPlacementPreview from "@/components/preview/popover/popover-placement-preview";
+import PopoverSimplePreview from "@/components/preview/popover/popover-simple-preview";
+import { getFileContent } from "@/utils/get-file-content";
+import { Accordion, Accordions } from "fumadocs-ui/components/accordion";
+
+# Popover
+
+React Popover components display floating content anchored to a trigger element. They are commonly used for contextual information, settings panels, and inline actions that don’t require full navigation.
+
+This Popover component is built with React and styled using Tailwind CSS. It uses Floating UI for positioning and provides accessible focus and keyboard handling.
+
+<ComponentPreview
+  codeSnippet={getFileContent(
+    "/src/components/preview/popover/popover-default-preview.tsx"
+  )}
+>
+  <PopoverDefaultPreview />
+</ComponentPreview>
+
+## Installation
+
+The Popover component relies on the `@floating-ui/react` library.
+
+<Accordions defaultValue="CLI">
+<Accordion title="CLI">
+Install the component using the Tailgrids CLI.
+
+```npm
+npx @tailgrids/cli add popover
+```
+
+</Accordion>
+<Accordion title="Manual">
+
+Install the required dependency:
+
+```npm
+npm i @floating-ui/react
+```
+
+Copy and paste the following component code into your project.
+
+<CodeBlockCard
+  snippet={getFileContent("/src/registry/core/popover.tsx")}
+  lang="tsx"
+  fileName="popover.tsx"
+  showLineNumbers
+/>
+
+</Accordion>
+</Accordions>
+
+## Anatomy
+
+Import the component parts and combine them according to your requirements.
+
+```tsx
+import {
+  Popover,
+  PopoverTrigger,
+  PopoverContent,
+  PopoverHeading,
+  PopoverDescription,
+  PopoverClose
+} from "@/components/tailgrids/core/popover";
+
+export default function PopoverAnatomy() {
+  return (
+    <Popover>
+      <PopoverTrigger />
+      <PopoverContent>
+        <PopoverHeading />
+        <PopoverDescription />
+        <PopoverClose />
+      </PopoverContent>
+    </Popover>
+  );
+}
+```
+
+## Usage
+
+Import the popover components and wrap a trigger with content.
+
+```tsx
+import {
+  Popover,
+  PopoverTrigger,
+  PopoverContent,
+  PopoverHeading,
+  PopoverDescription,
+  PopoverClose
+} from "@/components/tailgrids/core/popover";
+
+export default function PopoverExample() {
+  return (
+    <Popover>
+      <PopoverTrigger>Open Popover</PopoverTrigger>
+
+      <PopoverContent>
+        <PopoverHeading>Popover Title</PopoverHeading>
+        <PopoverDescription>
+          This is a short description inside the popover.
+        </PopoverDescription>
+
+        <PopoverClose className="mt-4 text-sm underline">Close</PopoverClose>
+      </PopoverContent>
+    </Popover>
+  );
+}
+```
+
+## Examples
+
+### Default
+
+Basic popover with heading and description.
+
+<ComponentPreview
+  codeSnippet={getFileContent(
+    "/src/components/preview/popover/popover-simple-preview.tsx"
+  )}
+>
+  <PopoverSimplePreview />
+</ComponentPreview>
+
+### With Button
+
+Popover content with action buttons.
+
+<ComponentPreview
+  codeSnippet={getFileContent(
+    "/src/components/preview/popover/popover-actions-preview.tsx"
+  )}
+>
+  <PopoverActionsPreview />
+</ComponentPreview>
+
+### With Link
+
+Popover content with a link.
+
+<ComponentPreview
+  codeSnippet={getFileContent(
+    "/src/components/preview/popover/popover-link-preview.tsx"
+  )}
+>
+  <PopoverLinkPreview />
+</ComponentPreview>
+
+### Controlled Open State
+
+Control the open state using React state.
+
+<ComponentPreview
+  codeSnippet={getFileContent(
+    "/src/components/preview/popover/popover-controlled-preview.tsx"
+  )}
+>
+  <PopoverControlledPreview />
+</ComponentPreview>
+
+### Custom Placement
+
+Change the popover position relative to the trigger.
+
+<ComponentPreview
+  codeSnippet={getFileContent(
+    "/src/components/preview/popover/popover-placement-preview.tsx"
+  )}
+>
+  <PopoverPlacementPreview />
+</ComponentPreview>
+
+Note: Uses `FloatingArrow` for accurate arrow positioning. Supports both controlled and uncontrolled states. Automatically flips, shifts, and offsets using Floating UI middleware. `asChild` allows integrating with custom buttons (Radix-style).
+
+## API Reference
+
+### Popover
+
+| Prop           | Type                         | Default    | Description                             |
+| -------------- | ---------------------------- | ---------- | --------------------------------------- |
+| `initialOpen`  | `boolean`                    | `false`    | Initial uncontrolled open state         |
+| `open`         | `boolean`                    | –          | Controlled open state                   |
+| `onOpenChange` | `(open: boolean) => void`    | –          | Called when open state changes          |
+| `placement`    | `Placement` (`@floating-ui`) | `"bottom"` | Position of popover relative to trigger |
+| `modal`        | `boolean`                    | `false`    | Trap focus while open                   |
+
+### PopoverTrigger
+
+Wraps the clickable element that toggles the popover.
+
+| Prop      | Type      | Default | Description                    |
+| --------- | --------- | ------- | ------------------------------ |
+| `asChild` | `boolean` | `false` | Use any element as the trigger |
+
+### PopoverContent
+
+Floating panel element that contains the popover UI.
+
+| Prop    | Type                        | Description                                             |
+| ------- | --------------------------- | ------------------------------------------------------- |
+| `style` | `React.CSSProperties`       | Inline style merged with floating-ui positioning styles |
+| `ref`   | `React.Ref<HTMLDivElement>` | Used internally for positioning                         |
+
+### PopoverHeading
+
+Registers itself as the `aria-labelledby` for the popover.
+
+| Prop        | Type              | Description                 |
+| ----------- | ----------------- | --------------------------- |
+| `children`  | `React.ReactNode` | The content of the heading. |
+| `className` | `string`          | Optional CSS classes.       |
+
+### PopoverDescription
+
+Registers itself as the `aria-describedby` for the popover.
+
+| Prop        | Type              | Description                     |
+| ----------- | ----------------- | ------------------------------- |
+| `children`  | `React.ReactNode` | The content of the description. |
+| `className` | `string`          | Optional CSS classes.           |
+
+### PopoverClose
+
+A convenience button that closes the popover when clicked.
+
+| Prop        | Type                                | Description               |
+| ----------- | ----------------------------------- | ------------------------- |
+| `children`  | `React.ReactNode`                   | The button label/content. |
+| `className` | `string`                            | Optional CSS classes.     |
+| `onClick`   | `(event: React.MouseEvent) => void` | Optional click handler.   |
+
+## Accessibility
+
+- Uses `aria-labelledby` and `aria-describedby`
+- Keyboard accessible with Tab, Arrow, Shift+Tab, and Escape
+- Focus is managed automatically when the popover opens and closes
+- Triggers expose `data-state="open" | "closed"`
+- Works with screen readers and assistive technologies
+- Supports modal focus trapping when enabled

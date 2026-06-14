@@ -1,0 +1,132 @@
+---
+title: React Alert Components
+description: A React alert component for showing success, warning, error, or info messages. Used to give clear feedback after user actions with optional icons and actions.
+---
+
+import AlertActionsPreview from "@/components/preview/alert/alert-actions-preview";
+import AlertNoTitlePreview from "@/components/preview/alert/alert-no-title-preview";
+import { AlertPreview } from "@/components/preview/alert/alert-preview";
+import AlertVariantsPreview from "@/components/preview/alert/alert-variants-preview";
+import { getFileContent } from "@/utils/get-file-content";
+import { Accordion, Accordions } from "fumadocs-ui/components/accordion";
+
+# Alert
+
+React Alert components are used to show important messages or feedback after user actions. They are commonly used to confirm actions, show errors, display warnings, or share system information.
+
+This Alert component is built with React and styled using Tailwind CSS, allowing control over layout, content, and visual style.
+
+<ComponentPreview
+  codeSnippet={getFileContent(
+    "/src/components/preview/alert/alert-preview.tsx"
+  )}
+>
+  <AlertPreview />
+</ComponentPreview>
+
+## Installation
+
+<Accordions defaultValue="CLI">
+<Accordion title="CLI">
+Install the component using the Tailgrids CLI.
+```npm
+npx @tailgrids/cli add alert
+```
+
+</Accordion>
+
+<Accordion title="Manual">
+Install the required dependencies:
+
+```npm
+npm i class-variance-authority @tailgrids/icons
+```
+
+Copy and paste the following component code into your project.
+
+<CodeBlockCard
+  snippet={getFileContent("/src/registry/core/alert.tsx")}
+  lang="tsx"
+  fileName="alert.tsx"
+  showLineNumbers
+/>
+</Accordion>
+</Accordions>
+
+## Anatomy
+
+Import the component and pass the required props.
+
+```tsx
+import Alert from "@/components/tailgrids/core/alert";
+import { CheckCircle1 } from "@tailgrids/icons";
+
+export default () => (
+  <Alert
+    variant="success"
+    title="Success"
+    message="Your changes have been saved successfully."
+    icon={<CheckCircle1 />}
+  />
+);
+```
+
+## Examples
+
+### Variants
+
+The Alert component includes five semantic variants, each with their own color scheme: `success`, `danger`, `warning`, `info`, and `gray`.
+
+<ComponentPreview
+  codeSnippet={getFileContent(
+    "/src/components/preview/alert/alert-variants-preview.tsx"
+  )}
+>
+  <AlertVariantsPreview />
+</ComponentPreview>
+
+### With Actions
+
+Alerts can include primary and secondary actions to guide users toward next steps.
+
+<ComponentPreview
+  codeSnippet={getFileContent(
+    "/src/components/preview/alert/alert-actions-preview.tsx"
+  )}
+>
+  <AlertActionsPreview />
+</ComponentPreview>
+
+### Without Title
+
+The `title` prop is optional. When omitted, the message takes precedence and adjusts its styling accordingly.
+
+<ComponentPreview
+  codeSnippet={getFileContent(
+    "/src/components/preview/alert/alert-no-title-preview.tsx"
+  )}
+>
+  <AlertNoTitlePreview />
+</ComponentPreview>
+
+## API Reference
+
+### Alert
+
+| Prop                | Type                                                     | Default     | Description                                |
+| :------------------ | :------------------------------------------------------- | :---------- | :----------------------------------------- |
+| `variant`           | `'success' \| 'danger' \| 'info' \| 'warning' \| 'gray'` | `'success'` | Sets the alert style                       |
+| `title`             | `string`                                                 | -           | Optional heading for the alert             |
+| `message`           | `string`                                                 | -           | Main Alert message (required)              |
+| `icon`              | `ReactNode`                                              | -           | The icon to render                         |
+| `open`              | `boolean`                                                | `true`      | Control visibility state                   |
+| `onClose`           | `() => void`                                             | -           | Callback fired when alert is closed        |
+| `actions`           | `object`                                                 | -           | Action buttons configuration               |
+| `actions.primary`   | `{ label: string; onClick: () => void }`                 | -           | Primary action button                      |
+| `actions.secondary` | `{ label: string }`                                      | -           | Secondary action button (triggers onClose) |
+
+## Accessibility
+
+- **Close Button**: The close button includes an `aria-label="Close alert"` for screen reader accessibility.
+- **Visual Feedback**: Semantic color coding provides immediate visual context for the message type.
+- **Persistence**: The component automatically reappears after 5 seconds in this demo format for testing purposes.
